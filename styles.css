@@ -1,0 +1,318 @@
+/* Chicago's Living Habitat — Soundscape Pages */
+/* Shared styles, matched to architecture.org visual system */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* CAC palette — clean editorial with their characteristic gold + green accents */
+  --bg: #ffffff;
+  --bg-soft: #f5f3ee;
+  --ink: #1a1a1a;
+  --ink-mid: #555048;
+  --ink-dim: #8a8579;
+  --rule: #e6e2d8;
+  --gold: #b8923c;
+  --gold-soft: rgba(184, 146, 60, 0.1);
+  --green: #2d4a3e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* Header bar — institutional identity */
+.org-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.org-header .org-name {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  font-weight: 600;
+}
+
+.org-header .exhibit-name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1rem;
+  color: var(--ink-mid);
+  margin-top: 0.5rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Eyebrow above title */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--gold-soft);
+  border-radius: 2px;
+}
+
+/* Page title — editorial, bold serif */
+h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  font-size: 3rem;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--ink-mid);
+  margin-bottom: 2.5rem;
+  line-height: 1.4;
+}
+
+/* Audio player */
+.player {
+  background: var(--bg-soft);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border-top: 3px solid var(--gold);
+}
+
+.player-meta {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.player-meta .timestamp {
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+
+audio {
+  width: 100%;
+  height: 44px;
+  outline: none;
+}
+
+.headphone-tip {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--ink-mid);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.headphone-tip svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* Description */
+.description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+.description em {
+  font-style: italic;
+  color: var(--green);
+}
+
+/* Bird list */
+.species-section {
+  margin-bottom: 2.5rem;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.species-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem 1.5rem;
+}
+
+@media (min-width: 440px) {
+  .species-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.species-list li {
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding-left: 1rem;
+  position: relative;
+  font-weight: 400;
+}
+
+.species-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 1px;
+  background: var(--ink-dim);
+}
+
+.species-list li.notable {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.species-list li.notable::before {
+  background: var(--gold);
+  width: 10px;
+  height: 2px;
+  top: 0.65em;
+}
+
+/* Footer */
+footer {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--ink-mid);
+  line-height: 1.5;
+}
+
+footer em {
+  font-style: italic;
+}
+
+footer .cac {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+footer a {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+
+footer a:hover {
+  text-decoration-color: var(--gold);
+}
+
+/* ===== Index page ===== */
+.index-intro {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  margin-bottom: 2.5rem;
+}
+
+.eco-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.eco-card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.eco-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--gold);
+  border-radius: 4px 0 0 4px;
+}
+
+.eco-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.eco-card h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.eco-card .timestamp {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.eco-card audio {
+  margin-top: 0.5rem;
+}
